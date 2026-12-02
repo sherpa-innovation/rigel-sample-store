@@ -1,8 +1,9 @@
 from datetime import date, datetime, timedelta
 
+from sample_store.too_warm import TooWarmTotal, too_warm_report
+
 from sample_store.excursions import Excursion, excursions
 from sample_store.readings import Reading
-from sample_store.too_warm import TooWarmTotal, too_warm_report
 
 
 def test_one_freezer_sums_two_excursions_overlapping_the_day_including_one_crossing_midnight_ac1():
