@@ -28,6 +28,11 @@ def test_an_acknowledgement_needs_a_person():
         acknowledge(raise_alarm(WARM, NOW + ALARM_AFTER), " ", NOW + ALARM_AFTER)
 
 
+def test_an_acknowledgement_strips_spaces_around_the_persons_name():
+    held = acknowledge(raise_alarm(WARM, NOW + ALARM_AFTER), "  Dana ", NOW + ALARM_AFTER)
+    assert held.acknowledged_by == "Dana"
+
+
 def test_unacknowledged_returns_only_the_unacknowledged_alarms_ac1():
     ack = acknowledge(raise_alarm(WARM, NOW + ALARM_AFTER), "sam", NOW + ALARM_AFTER)
     unack_f1 = Alarm(WARM, NOW + ALARM_AFTER + timedelta(minutes=1))

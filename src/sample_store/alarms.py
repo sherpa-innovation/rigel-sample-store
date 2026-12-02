@@ -28,11 +28,12 @@ def raise_alarm(excursion: Excursion, now: datetime) -> Alarm | None:
 def acknowledge(alarm: Alarm, person: str, now: datetime) -> Alarm:
     """The alarm, acknowledged by `person`. Refused if someone already has."""
 
-    if not person.strip():
+    stripped = person.strip()
+    if not stripped:
         raise ValueError("an acknowledgement needs a person")
     if alarm.acknowledged_by is not None:
         raise ValueError(f"already acknowledged by {alarm.acknowledged_by}")
-    return replace(alarm, acknowledged_by=person, acknowledged_at=now)
+    return replace(alarm, acknowledged_by=stripped, acknowledged_at=now)
 
 
 def unacknowledged(alarms: list[Alarm], freezer: str | None = None) -> list[Alarm]:

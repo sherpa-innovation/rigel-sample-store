@@ -11,7 +11,9 @@ repository of the Organization.
 - `?` (library): `sample_store.alarms` — raising a freezer alarm for an excursion, acknowledging it,
   and listing the alarms nobody has acknowledged yet (oldest raised first, optionally scoped to one
   freezer), for the (out-of-repository) freezer-monitoring screens that hold a collection of alarms;
-  paths: `src/sample_store/alarms.py` [cite: src/sample_store/alarms.py]
+  `acknowledge()` stores `acknowledged_by` trimmed of leading/trailing spaces (and refuses a
+  name that is only spaces), so a caller can look up alarms by an exact-match person name without
+  re-trimming it first; paths: `src/sample_store/alarms.py` [cite: src/sample_store/alarms.py]
 
 ### Uses
 
