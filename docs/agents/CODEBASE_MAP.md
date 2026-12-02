@@ -1,0 +1,19 @@
+# Codebase map
+
+No Knowledge Run has populated this map yet; this file holds only the `## Connections` section, kept
+up to date by each change that touches what this repository provides to, or uses from, another
+repository of the Organization.
+
+## Connections
+
+### Provides
+
+- `?` (library): `sample_store.alarms` — raising a freezer alarm for an excursion, acknowledging it,
+  and listing the alarms nobody has acknowledged yet (oldest raised first, optionally scoped to one
+  freezer), for the (out-of-repository) freezer-monitoring screens that hold a collection of alarms;
+  paths: `src/sample_store/alarms.py` [cite: src/sample_store/alarms.py]
+
+### Uses
+
+(none found: `src/sample_store/alarms.py` only imports `Excursion` from `src/sample_store/excursions.py`,
+inside this same repository) [cite: src/sample_store/alarms.py]
