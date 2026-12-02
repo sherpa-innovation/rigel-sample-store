@@ -33,3 +33,13 @@ def acknowledge(alarm: Alarm, person: str, now: datetime) -> Alarm:
     if alarm.acknowledged_by is not None:
         raise ValueError(f"already acknowledged by {alarm.acknowledged_by}")
     return replace(alarm, acknowledged_by=person, acknowledged_at=now)
+
+
+def unacknowledged(alarms: list[Alarm], freezer: str | None = None) -> list[Alarm]:
+    """Alarms nobody has acknowledged yet, oldest raised first, optionally for one freezer."""
+
+    if freezer is not None and not freezer.strip():
+        raise ValueError("a freezer is needed")
+    scoped = alarms if freezer is None else [a for a in alarms if a.excursion.freezer == freezer]
+    pending = [a for a in scoped if a.acknowledged_by is None]
+    return sorted(pending, key=lambda a: (a.raised_at, a.excursion.freezer))
