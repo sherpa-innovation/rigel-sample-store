@@ -121,6 +121,8 @@ def test_unacknowledged_rejects_a_blank_freezer_ac7():
         unacknowledged([], freezer="")
     with pytest.raises(ValueError, match="a freezer is needed"):
         unacknowledged([], freezer="   ")
+    with pytest.raises(ValueError, match="a freezer is needed"):
+        unacknowledged([Alarm(WARM, NOW + ALARM_AFTER)], freezer="   ")
 
 
 def test_unacknowledged_returns_no_alarms_for_an_empty_list_hld_edge_case():
