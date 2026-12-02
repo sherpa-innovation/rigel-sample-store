@@ -7,7 +7,7 @@ The library behind Rigel's freezer monitoring screens:
 
 - `sample_store.readings`: a freezer's temperature readings, and the latest one.
 - `sample_store.excursions`: the times a freezer was warmer than its limit, and for how long.
-- `sample_store.alarms`: raising an alarm for an excursion, and acknowledging it.
+- `sample_store.alarms`: raising an alarm for an excursion, acknowledging it, and listing the ones nobody has acknowledged yet.
 
 ## Develop
 
