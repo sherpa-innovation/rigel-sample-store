@@ -1,7 +1,6 @@
 from datetime import date, datetime
 
 from sample_store.daily import summary
-
 from sample_store.readings import Reading
 
 
@@ -37,6 +36,19 @@ def test_no_readings_that_day_states_no_readings_recorded_with_no_numeric_value_
 
     assert result == ["F1 on 2026-12-01: no readings recorded"]
     assert "0.0" not in result[0]
+
+
+def test_readings_recorded_only_on_another_day_give_no_readings_recorded_for_this_day_ac3_ec2():
+    """Checks AC-3 and EC-2."""
+    day = date(2026, 12, 1)
+    readings = [
+        Reading("F1", -80.0, datetime(2026, 11, 30, 9, 0)),
+        Reading("F1", -70.0, datetime(2026, 12, 2, 9, 0)),
+    ]
+
+    result = summary(readings, ["F1"], day)
+
+    assert result == ["F1 on 2026-12-01: no readings recorded"]
 
 
 def test_each_listed_freezer_gets_exactly_one_line_in_order_mixing_readings_and_none_ac4():
