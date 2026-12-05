@@ -1,7 +1,6 @@
 from datetime import date, datetime
 
 from sample_store.daily import summary
-
 from sample_store.readings import Reading
 
 

@@ -14,6 +14,11 @@ repository of the Organization.
   `acknowledge()` stores `acknowledged_by` trimmed of leading/trailing spaces (and refuses a
   name that is only spaces), so a caller can look up alarms by an exact-match person name without
   re-trimming it first; paths: `src/sample_store/alarms.py` [cite: src/sample_store/alarms.py]
+- `?` (library): `sample_store.daily` — each monitored freezer's lowest, highest and average temperature
+  for a day, or that it had none, for the (out-of-repository) freezer-monitoring screens; `summary()` takes
+  the day's readings, the list of freezers to report (so a freezer that never produced a reading still gets
+  a line), and the day, and returns one formatted line per freezer, in the order given; paths:
+  `src/sample_store/daily.py` [cite: src/sample_store/daily.py]
 
 ### Uses
 
